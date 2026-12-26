@@ -1,0 +1,62 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email == 'raghuveerpai@gmail.com'
+          && request.auth.token.email_verified == true)
+        || firestore.exists(/databases/ai-studio-android-namanmus-902c5147-09e6-4945-92aa-9945d6680a3b/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidAudioFile() {
+      return request.resource.size > 0
+        && request.resource.size <= 50 * 1024 * 1024
+        && (request.resource.contentType.matches('audio/mpeg')
+          || request.resource.contentType.matches('audio/mp3')
+          || request.resource.contentType.matches('audio/wav')
+          || request.resource.contentType.matches('audio/x-m4a')
+          || request.resource.contentType.matches('audio/mp4'));
+    }
+
+    function isValidImageFile() {
+      return request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
+    // Audio streaming files: only authenticated active users may stream; only admins upload/delete
+    match /audio/{songFile} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() && isValidAudioFile();
+      allow delete: if isAdmin();
+    }
+
+    // Cover images for songs, categories, and festival collections
+    match /covers/{imageFile} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() && isValidImageFile();
+      allow delete: if isAdmin();
+    }
+
+    match /categories/{imageFile} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() && isValidImageFile();
+      allow delete: if isAdmin();
+    }
+
+    match /collections/{imageFile} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() && isValidImageFile();
+      allow delete: if isAdmin();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

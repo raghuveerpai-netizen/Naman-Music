@@ -1,0 +1,185 @@
+{
+  "entities": {
+    "AdminEntry": {
+      "title": "AdminEntry",
+      "description": "Trusted allowlist entry granting admin privileges to a specific Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Admin email address for audit reference" },
+        "grantedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["email", "grantedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered Naman Music user profile with role-based access metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID matching document ID" },
+        "fullName": { "type": "string", "description": "User full display name (1..100 chars)" },
+        "email": { "type": "string", "description": "Verified email address" },
+        "mobile": { "type": "string", "description": "Optional mobile number (0..20 chars)" },
+        "role": { "type": "string", "enum": ["USER", "ADMIN"], "description": "RBAC role; new users always receive USER" },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "INACTIVE"], "description": "Account status managed by admins" },
+        "photoUrl": { "type": "string", "description": "Optional profile avatar URL" },
+        "totalListeningSeconds": { "type": "integer", "description": "Cumulative listening duration in seconds" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["uid", "fullName", "email", "role", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Admin-managed devotional music category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Category display name" },
+        "description": { "type": "string", "description": "Category description" },
+        "imageUrl": { "type": "string", "description": "HTTPS URL for category cover artwork" },
+        "artworkKey": { "type": "string", "description": "Bundled devotional illustration key fallback" },
+        "language": { "type": "string", "description": "Primary language or Multi-Language" },
+        "isActive": { "type": "boolean", "description": "Whether category is visible to users" },
+        "displayOrder": { "type": "integer", "description": "Sort order on Categories and Home screens" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["name", "language", "isActive", "displayOrder", "createdAt", "updatedAt"]
+    },
+    "Song": {
+      "title": "Song",
+      "description": "Devotional song, stotra, bhajan, mantra, or aarti metadata with streaming reference and lyrics.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "album": { "type": "string" },
+        "categoryIds": { "type": "array", "description": "1..10 category document IDs" },
+        "language": { "type": "string" },
+        "description": { "type": "string" },
+        "coverImageUrl": { "type": "string" },
+        "artworkKey": { "type": "string" },
+        "audioUrl": { "type": "string", "description": "HTTPS audio stream URL or empty string for preview metadata" },
+        "audioStoragePath": { "type": "string", "description": "Firebase Storage path e.g. audio/{songId}.mp3" },
+        "durationSeconds": { "type": "integer" },
+        "lyrics": { "type": "string", "description": "Unicode devotional lyrics/stotra; supports optional [mm:ss] sync prefixes" },
+        "releaseDate": { "type": "string" },
+        "playCount": { "type": "integer" },
+        "isFeatured": { "type": "boolean" },
+        "isDailySong": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "isDemoPreview": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "artist", "categoryIds", "language", "playCount", "isFeatured", "isDailySong", "isActive", "isDemoPreview", "createdAt", "updatedAt"]
+    },
+    "DevotionalCollection": {
+      "title": "DevotionalCollection",
+      "description": "Admin-curated featured playlist or festival special collection.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["FESTIVAL", "FEATURED"] },
+        "festivalName": { "type": "string" },
+        "coverImageUrl": { "type": "string" },
+        "artworkKey": { "type": "string" },
+        "songIds": { "type": "array", "description": "Ordered list of song IDs (max 100)" },
+        "isPublished": { "type": "boolean" },
+        "displayOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "type", "songIds", "isPublished", "displayOrder", "createdAt", "updatedAt"]
+    },
+    "FavoriteSong": {
+      "title": "FavoriteSong",
+      "description": "Reference to a song favorited by the owning user.",
+      "type": "object",
+      "properties": {
+        "songId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["songId", "createdAt"]
+    },
+    "UserPlaylist": {
+      "title": "UserPlaylist",
+      "description": "Personal devotional playlist owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "songIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "songIds", "createdAt", "updatedAt"]
+    },
+    "ListeningHistoryEntry": {
+      "title": "ListeningHistoryEntry",
+      "description": "Record of a listening session by the owning user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "songId": { "type": "string" },
+        "songTitle": { "type": "string" },
+        "artist": { "type": "string" },
+        "listeningDurationSeconds": { "type": "integer" },
+        "playedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "songId", "listeningDurationSeconds", "playedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Devotional announcement, new song, category, or festival alert.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["SONG", "CATEGORY", "FESTIVAL", "ANNOUNCEMENT"] },
+        "targetAudience": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "type", "targetAudience", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminEntry" },
+      "description": "Trusted admin role allowlist."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles; PII isolated to owner or admin."
+    },
+    "/users/{userId}/favorites/{songId}": {
+      "schema": { "$ref": "#/entities/FavoriteSong" },
+      "description": "User's favorite devotional songs."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/UserPlaylist" },
+      "description": "User's personal playlists."
+    },
+    "/users/{userId}/listeningHistory/{entryId}": {
+      "schema": { "$ref": "#/entities/ListeningHistoryEntry" },
+      "description": "User's listening history and durations."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Admin-managed devotional music categories."
+    },
+    "/songs/{songId}": {
+      "schema": { "$ref": "#/entities/Song" },
+      "description": "Devotional audio catalog and Unicode stotra lyrics."
+    },
+    "/collections/{collectionId}": {
+      "schema": { "$ref": "#/entities/DevotionalCollection" },
+      "description": "Featured playlists and festival special collections."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Announcements and devotional release alerts."
+    }
+  }
+}

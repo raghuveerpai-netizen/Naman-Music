@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_bg">#350711</color>
+    <color name="naman_maroon_deep">#2B070E</color>
+    <color name="naman_maroon">#5D0E1D</color>
+    <color name="naman_saffron">#E66A00</color>
+    <color name="naman_gold">#D4AF37</color>
+    <color name="naman_cream">#FDF7EC</color>
+</resources>

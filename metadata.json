@@ -1,0 +1,6 @@
+{
+  "name": "Naman Music",
+  "description": "Traditional Indian devotional music streaming app featuring bhajans, stotras, mantras, aartis, lyrics, playlists, and an admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

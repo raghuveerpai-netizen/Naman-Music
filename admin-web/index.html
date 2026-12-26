@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naman Music — Admin Console</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="emblem">ॐ</div>
+      <div>
+        <h1>NAMAN MUSIC</h1>
+        <p class="tagline">भक्ति • संगीत • शांति — Admin Console</p>
+      </div>
+    </div>
+    <div class="auth-actions">
+      <span id="adminBadge" class="badge hidden"></span>
+      <button id="signInBtn" class="btn btn-gold">Sign in with Google</button>
+      <button id="signOutBtn" class="btn btn-outline hidden">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="loginGate" class="card login-card">
+      <h2>Administrator Access</h2>
+      <p>Sign in with an authorized admin Google account. All reads and writes are enforced server-side by Firestore and Storage security rules.</p>
+      <div class="notice">
+        <strong>Setup note:</strong> Replace the placeholder <code>firebaseWebConfig</code> in <code>admin-web/app.js</code> with your Web App config from Firebase Console → Project Settings.
+      </div>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="reports">Reports</button>
+        <button class="tab" data-tab="songs">Songs</button>
+        <button class="tab" data-tab="categories">Categories</button>
+        <button class="tab" data-tab="collections">Collections</button>
+        <button class="tab" data-tab="users">Users</button>
+        <button class="tab" data-tab="alerts">Alerts</button>
+      </nav>
+
+      <div id="statusMsg" class="toast hidden"></div>
+
+      <div id="tab-reports" class="tab-panel">
+        <div id="statsGrid" class="stats-grid"></div>
+        <div class="card">
+          <h3>Most Played Songs</h3>
+          <div id="topSongsList" class="list"></div>
+        </div>
+        <div class="card">
+          <h3>Most Popular Categories</h3>
+          <div id="topCategoriesList" class="list"></div>
+        </div>
+      </div>
+
+      <div id="tab-songs" class="tab-panel hidden">
+        <div class="card">
+          <h3>Add / Upload Devotional Song</h3>
+          <form id="songForm" class="form-grid">
+            <input id="songTitle" required maxlength="160" placeholder="Song Title *" />
+            <input id="songArtist" required maxlength="120" placeholder="Singer / Artist *" />
+            <input id="songAlbum" maxlength="120" placeholder="Album Name" />
+            <select id="songLanguage">
+              <option>Sanskrit</option><option>Kannada</option><option>Hindi</option>
+              <option>Telugu</option><option>Tamil</option><option>English</option><option>Instrumental</option>
+            </select>
+            <input id="songCategoryIds" required placeholder="Category IDs (comma-separated) *" />
+            <input id="songDuration" type="number" min="0" max="36000" placeholder="Duration (seconds)" />
+            <input id="songAudioUrl" placeholder="Audio Stream URL (HTTPS MP3/WAV)" />
+            <input id="songCoverUrl" placeholder="Cover Image URL (HTTPS)" />
+            <input id="songReleaseDate" placeholder="Release Date (YYYY-MM-DD)" />
+            <label class="file-label">Optional MP3 Upload (≤50MB): <input id="songAudioFile" type="file" accept="audio/mpeg,audio/mp3,audio/wav,audio/x-m4a,audio/mp4" /></label>
+            <label class="file-label">Optional Cover Image (≤5MB): <input id="songCoverFile" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+            <textarea id="songDescription" rows="2" maxlength="1000" placeholder="Description"></textarea>
+            <textarea id="songLyrics" rows="4" maxlength="25000" placeholder="Unicode Lyrics / Stotra (optional [mm:ss] timestamps)"></textarea>
+            <div class="checks">
+              <label><input type="checkbox" id="songFeatured" /> Featured</label>
+              <label><input type="checkbox" id="songDaily" /> Song of the Day</label>
+              <label><input type="checkbox" id="songActive" checked /> Active</label>
+            </div>
+            <button type="submit" class="btn btn-gold">Save Song</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Catalog Songs</h3>
+          <div id="songsTable" class="list"></div>
+        </div>
+      </div>
+
+      <div id="tab-categories" class="tab-panel hidden">
+        <div class="card">
+          <h3>Create Category</h3>
+          <form id="categoryForm" class="form-grid">
+            <input id="catName" required maxlength="100" placeholder="Category Name *" />
+            <input id="catLanguage" required maxlength="50" value="Multi-Language" placeholder="Language *" />
+            <input id="catOrder" type="number" min="0" max="10000" value="10" placeholder="Display Order" />
+            <input id="catImageUrl" placeholder="Image URL (optional)" />
+            <textarea id="catDesc" rows="2" maxlength="500" placeholder="Description"></textarea>
+            <button type="submit" class="btn btn-gold">Save Category</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>All Categories</h3>
+          <div id="categoriesTable" class="list"></div>
+        </div>
+      </div>
+
+      <div id="tab-collections" class="tab-panel hidden">
+        <div class="card">
+          <h3>Create Festival / Featured Collection</h3>
+          <form id="collectionForm" class="form-grid">
+            <input id="colTitle" required maxlength="120" placeholder="Collection Title *" />
+            <select id="colType"><option value="FESTIVAL">FESTIVAL</option><option value="FEATURED">FEATURED</option></select>
+            <input id="colFestival" maxlength="80" placeholder="Festival Name (e.g. Diwali)" />
+            <input id="colOrder" type="number" min="0" max="10000" value="1" placeholder="Display Order" />
+            <input id="colSongIds" placeholder="Song IDs (comma-separated)" />
+            <textarea id="colDesc" rows="2" maxlength="500" placeholder="Description"></textarea>
+            <button type="submit" class="btn btn-gold">Save Collection</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Collections</h3>
+          <div id="collectionsTable" class="list"></div>
+        </div>
+      </div>
+
+      <div id="tab-users" class="tab-panel hidden">
+        <div class="card">
+          <h3>Registered Users</h3>
+          <input id="userSearch" placeholder="Search by name, email, or mobile..." class="search-input" />
+          <div id="usersTable" class="list"></div>
+        </div>
+      </div>
+
+      <div id="tab-alerts" class="tab-panel hidden">
+        <div class="card">
+          <h3>Send Announcement</h3>
+          <form id="notifForm" class="form-grid">
+            <input id="notifTitle" required maxlength="120" placeholder="Title *" />
+            <select id="notifType"><option>ANNOUNCEMENT</option><option>SONG</option><option>CATEGORY</option><option>FESTIVAL</option></select>
+            <input id="notifAudience" value="ALL" maxlength="50" placeholder="Audience (ALL or language)" />
+            <textarea id="notifMessage" required rows="3" maxlength="600" placeholder="Message *"></textarea>
+            <button type="submit" class="btn btn-gold">Publish Alert</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Sent Announcements</h3>
+          <div id="alertsTable" class="list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

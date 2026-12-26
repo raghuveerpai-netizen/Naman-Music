@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Naman Music</string>
+    <string name="brand_title">NAMAN MUSIC</string>
+    <string name="brand_tagline">भक्ति • संगीत • शांति</string>
+    <string name="brand_tagline_en">Devotion • Music • Peace</string>
+    <string name="free_forever_badge">100% Free • No Subscription</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="auth_subtitle">Register or sign in to listen to devotional songs, stotras, bhajans, mantras and aartis for free.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_categories">Categories</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_profile">Profile</string>
+    <string name="search_placeholder">Search bhajans, stotras, artists…</string>
+    <string name="daily_devotional">Song of the Day</string>
+    <string name="festival_specials">Festival Specials</string>
+    <string name="featured_categories">Sacred Categories</string>
+    <string name="popular_songs">Popular Devotionals</string>
+    <string name="recently_added">Recently Added</string>
+    <string name="recently_played">Recently Played</string>
+    <string name="recommended_songs">Recommended For You</string>
+    <string name="featured_collections">Featured Collections</string>
+    <string name="demo_metadata_badge">Preview Metadata • Audio Pending</string>
+    <string name="original_audio_badge">Built-in Original Audio</string>
+    <string name="sleep_timer">Sleep Timer</string>
+    <string name="lyrics_and_stotras">Lyrics &amp; Stotras</string>
+    <string name="admin_panel">Admin Console</string>
+    <string name="playback_channel_name">Naman Music Playback</string>
+</resources>

@@ -1,0 +1,117 @@
+:root {
+  --maroon-deep: #2b070e;
+  --maroon: #5d0e1d;
+  --maroon-soft: #7a192a;
+  --saffron: #e66a00;
+  --saffron-bright: #ff8f1f;
+  --gold: #d4af37;
+  --champagne: #f2d785;
+  --cream: #fdf7ec;
+  --ivory: #fffdf9;
+  --text: #3b2420;
+  --muted: #7a615a;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--maroon-deep);
+  color: var(--champagne);
+  border-bottom: 2px solid var(--gold);
+}
+.brand { display: flex; align-items: center; gap: 0.9rem; }
+.emblem {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #350711; border: 1.5px solid var(--gold);
+  color: var(--champagne); font-size: 1.3rem;
+}
+.topbar h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.12em; }
+.tagline { margin: 0; font-size: 0.8rem; color: #d8c2b8; }
+
+.container { max-width: 1120px; margin: 1.5rem auto; padding: 0 1rem 3rem; }
+.card {
+  background: var(--ivory);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 16px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 16px rgba(43, 7, 14, 0.06);
+}
+.login-card { max-width: 560px; margin: 2rem auto; text-align: center; }
+.notice {
+  margin-top: 1rem; padding: 0.75rem 1rem;
+  background: #ffe4c4; border-radius: 10px; font-size: 0.85rem;
+}
+
+.btn {
+  border: none; border-radius: 999px; padding: 0.65rem 1.2rem;
+  font-weight: 600; cursor: pointer;
+}
+.btn-gold { background: var(--saffron-bright); color: var(--maroon-deep); }
+.btn-outline { background: transparent; border: 1px solid var(--gold); color: var(--champagne); }
+.btn-danger { background: #b3261e; color: #fff; padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+.badge {
+  background: rgba(255, 143, 31, 0.22); border: 1px solid var(--gold);
+  padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; margin-right: 0.5rem;
+}
+
+.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.tab {
+  background: var(--ivory); border: 1px solid rgba(212, 175, 55, 0.5);
+  padding: 0.55rem 1rem; border-radius: 999px; cursor: pointer; font-weight: 600;
+  color: var(--maroon);
+}
+.tab.active { background: var(--maroon); color: var(--champagne); }
+
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.8rem; margin-bottom: 1rem;
+}
+.stat-card {
+  background: var(--ivory); border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 14px; padding: 1rem;
+}
+.stat-card span { font-size: 0.8rem; color: var(--muted); }
+.stat-card strong { display: block; font-size: 1.7rem; color: var(--maroon-deep); margin-top: 0.2rem; }
+
+.form-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.7rem;
+}
+.form-grid textarea, .checks, .file-label { grid-column: 1 / -1; }
+input, select, textarea {
+  width: 100%; padding: 0.65rem 0.75rem; border-radius: 10px;
+  border: 1px solid rgba(93, 14, 29, 0.25); font: inherit; background: #fff;
+}
+.checks { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.checks label { display: flex; gap: 0.4rem; align-items: center; }
+.checks input { width: auto; }
+.search-input { margin-bottom: 0.8rem; }
+
+.list { display: flex; flex-direction: column; gap: 0.6rem; }
+.row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 0.6rem; padding: 0.75rem 0.9rem; border-radius: 12px;
+  background: #fff9f0; border: 1px solid rgba(212, 175, 55, 0.35);
+}
+.row small { color: var(--muted); display: block; }
+.row-actions { display: flex; gap: 0.5rem; align-items: center; }
+
+.toast {
+  padding: 0.75rem 1rem; border-radius: 10px; margin-bottom: 1rem;
+  background: var(--maroon); color: var(--champagne); font-weight: 500;
+}
+.hidden { display: none !important; }
